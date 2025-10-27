@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrusel de Imágenes</title>
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+
+            flex-direction: column; 
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: #dbf4f4;
+            overflow-x: hidden;
+        }
+
+        .page-title {
+            color: #1a1a1a; 
+            margin-bottom: 20px; 
+            font-size: 2.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .carousel-container {
+            position: relative;
+            width: 500px; 
+            overflow: hidden; 
+            border-radius: 10px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2); 
+            aspect-ratio: 16 / 9; 
+            max-width: 90vw; 
+        }
+        .carousel-track {
+            display: flex;
+            transition: transform 0.5s ease-in-out; 
+            height: 100%;
+        }
+
+        .carousel-image {
+            min-width: 100%; 
+            height: 100%; 
+            object-fit: cover; 
+            display: block;
+            border-radius: 0; 
+        }
+
+        .prev-button,
+        .next-button {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(0, 0, 0, 0.6); 
+            border: none;
+            color: white;
+            padding: 15px 10px; 
+            font-size: 1.2rem; 
+            cursor: pointer;
+            border-radius: 5px; 
+            z-index: 10;
+            transition: background-color 0.3s; 
+            line-height: 0; 
+        }
+        
+        .prev-button:hover,
+        .next-button:hover {
+            background-color: rgba(0, 0, 0, 0.8);
+        }
+
+        .prev-button {
+            left: 5px; 
+        }
+
+        .next-button {
+            right: 5px; 
+        }
+    </style>
+</head>
+<body>
+    <h1 class="page-title">Imágenes de la UBE</h1>
+
+    <div class="carousel-container">
+        <div class="carousel-track">
+            <img src="imagen/edificio UBE.2.jpg" alt="Imagen 1: Edificio UBE" class="carousel-image">
+            <img src="imagen/inteligentes UBE.jpeg" alt="Imagen 2: Sistemas Inteligentes" class="carousel-image">
+            <img src="imagen/LOGO PROYECTO WEB.png" alt="Imagen 3: Logo Proyecto Web" class="carousel-image">
+            <img src="imagen/SERVICIOS-DIGITALES.jpg" alt="Imagen 4: Servicios Digitales" class="carousel-image">
+            <img src="imagen/sistemas UBE.jpeg" alt="Imagen 5: Sistemas UBE" class="carousel-image">
+            <img src="imagen/UBE.png" alt="Imagen 6: Logo UBE" class="carousel-image">
+            <img src="imagen/Visita UBE.jpg" alt="Imagen 7: Visita UBE" class="carousel-image">
+            <img src="imagen/area-deportiva.UBE.jpg" alt="Imagen 8: Visita UBE" class="carousel-image">
+            <img src="imagen/docentes.UBE.jpg" alt="Imagen 9: Visita UBE" class="carousel-image">
+            <img src="imagen/edificio UBE.2.jpg" alt="Imagen 10: Visita UBE" class="carousel-image">
+            <img src="imagen/graduados.UBE.jpg" alt="Imagen 11: Visita UBE" class="carousel-image">
+            <img src="imagen/UBE.3.jpg" alt="Imagen 12: Visita UBE" class="carousel-image">
+            <img src="imagen/UBE.4.jpg" alt="Imagen 13: Visita UBE" class="carousel-image">
+
+            
+        </div>
+
+        <button class="prev-button" aria-label="Anterior">&#10094;</button> 
+        <button class="next-button" aria-label="Siguiente">&#10095;</button> 
+    </div>
+
+    <script>
+        const container = document.querySelector('.carousel-container');
+        const track = document.querySelector('.carousel-track');
+        const images = Array.from(track.children); 
+        const prevButton = document.querySelector('.prev-button');
+        const nextButton = document.querySelector('.next-button');
+        
+        let currentIndex = 0;
+        const totalImages = images.length;
+        
+        const getSlideWidth = () => container.clientWidth;
+
+        function updateCarousel() {
+            const imageWidth = getSlideWidth(); 
+            const amountToMove = -currentIndex * imageWidth;
+            track.style.transform = `translateX(${amountToMove}px)`;
+        }
+        
+        updateCarousel();
+
+        window.addEventListener('resize', updateCarousel);
+
+        prevButton.addEventListener('click', () => {
+            if (currentIndex === 0) {
+                currentIndex = totalImages - 1; 
+            } else {
+                currentIndex--;
+            }
+            updateCarousel();
+        });
+
+        nextButton.addEventListener('click', () => {
+            if (currentIndex === totalImages - 1) {
+                currentIndex = 0; 
+            } else {
+                currentIndex++;
+            }
+            updateCarousel();
+        });
+    </script>
+</body>
+</html>
